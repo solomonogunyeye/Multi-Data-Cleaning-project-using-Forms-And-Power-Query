@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Images/banner.png">
+</p>
+
 # Data-Cleaning-project
 
 ## Overview
