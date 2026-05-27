@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository showcases practical data cleaning workflows across three real-world datasets of varying complexity. Each project demonstrates systematic approaches to transforming messy, inconsistent data into analysis-ready formats using Excel and Power Query. The focus is on data integrity, structural consistency, and scalable problem-solving techniques applicable to production environments.
+This repository showcases practical data cleaning workflows across three real-world datasets of varying complexity. Each project demonstrates systematic approaches to transforming messy, inconsistent data into analysis-ready formats using Excel and Power Query. The focus is on data integrity, structural consistency, and scalable problem-solving techniques applicable to production environments using data sourced from data cleaning competitions.
 
 ---
 
