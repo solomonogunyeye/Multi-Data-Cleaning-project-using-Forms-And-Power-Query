@@ -2,227 +2,222 @@
   <img src="Images/banner.png">
 </p>
 
-# Data-Cleaning-project
+# Data Cleaning Project
 
-## Overview
+## Project Overview
 
-This repository showcases practical data cleaning workflows across three real-world datasets of varying complexity. Each project demonstrates systematic approaches to transforming messy, inconsistent data into analysis-ready formats using Excel and Power Query. The focus is on data integrity, structural consistency, and scalable problem-solving techniques applicable to production environments using data sourced from data cleaning competitions.
+This repository showcases practical data cleaning workflows across three real-world datasets of varying complexity. Each project demonstrates systematic approaches to transforming messy, inconsistent data into analysis-ready formats using Excel formulas and Power Query. The focus is on data integrity, structural consistency, and reproducible cleaning techniques applicable to downstream analysis.
 
----
+## Project Objectives
 
-# Project 1: Large-Scale Dataset Standardization
+1. Transform raw, inconsistent datasets into clean, analysis-ready formats.
+2. Standardise data types, date formats, and text casing across heterogeneous sources.
+3. Resolve delimiter, alignment, and structural issues in unstructured text.
+4. Document cleaning decisions and validate outputs before downstream use.
 
-This project involves cleaning a high-volume dataset containing 8,500+ records of Netflix material with widespread formatting inconsistencies, data type errors, and structural irregularities. The goal is to standardize all fields while maintaining 100% record accuracy, creating a foundation for reliable downstream processing.
+## Business Context
 
-## Objectives
-1. Eliminate formatting inconsistencies across 8500+ rows
-2. Enforce correct data types for all columns
-3. Remove unwanted symbols and hidden characters
-4. Create clean dataset with uniform structure
+Organisations routinely receive data in inconsistent formats — mixed date styles, unstructured text, symbols in numeric fields, and misaligned columns. These issues prevent reliable time-based processing, accurate calculations, and downstream analysis. This project demonstrates how Excel formulas and Power Query can systematically address these problems, producing clean datasets ready for reporting and analysis.
 
-## Dataset
-| Detail | Info |
+## Business and Analytical Questions
+
+- How can formatting inconsistencies across 8,800+ records be systematically eliminated?
+- How can mixed date formats (MDY, DMY, ISO) be standardised to a single reliable format?
+- How can an unstructured plain-text file with multiple delimiter types be converted into a structured tabular dataset?
+- What cleaning decisions require manual validation versus automated processing?
+
+## Dataset Overview
+
+| Dataset | Source | Format | Rows | Columns | Key Issues |
+|---|---|---|---|---|---|
+| Netflix titles | Kaggle | CSV | 8,807 | 12 | Mixed data types, irregular spacing, symbol contamination |
+| Generic sales data | Data cleaning competition | CSV | 100 | 8 | Mixed date formats, inconsistent text casing, blank values |
+| Raw unstructured generic data | Data cleaning competition | TXT | 100 | Variable | Multiple delimiters (pipes, tabs, spaces), no headers, misaligned fields |
+
+### Data Sources
+
+| File | Purpose |
 |---|---|
-| **Source** | Kaggle |
-| **Scope** | Multi-category Netflix material data|
-| **Size** | 8500+ rows · 12 columns |
-| **Key Issues** | Mixed data types, irregular spacing, symbol contamination |
+| `Raw dataset/netflix_titles - uncleaned.csv` | Raw Netflix titles dataset (input to Project 1) |
+| `Cleaned dataset/netflix_titles.xlsx` | Cleaned Netflix titles (output of Project 1) |
+| `Raw dataset/messy_generic_sales_data - Copy.csv` | Raw generic sales data (input to Project 2) |
+| `Cleaned dataset/messy_generic_sales_data.xlsx` | Cleaned generic sales data (output of Project 2) |
+| `Raw dataset/raw_unstructured_generic_data - Copy.txt` | Raw unstructured text (input to Project 3) |
+| `Cleaned dataset/raw_unstructured_generic_data_cleaned.xlsx` | Cleaned structured data (output of Project 3) |
 
-## Data Cleaning and Preprocessing
-1. Verified zero missing values across all fields
-2. Confirmed zero duplicate records
-3. Applied `TRIM()` to remove leading/trailing spaces
-4. Used `CLEAN()` to eliminate non-printable characters
-5. Removed unwanted symbols via `SUBSTITUTE()` function
-6. Converted text-stored numbers to proper numeric format
-7. Standardized text casing across categorical fields
+### Dataset Dimensions — Verified
 
-## Cleaning Results
-- **Records processed:** 8500+
-- **Data type corrections:** 100% of numeric fields standardized
-- **Text normalization:** All categorical columns cleaned
-- **Formatting consistency:** 100%
+| Dataset | Verified Rows | Verified Columns |
+|---|---|---|
+| Netflix titles | 8,807 | 12 |
+| Generic sales data | 100 | 8 |
+| Raw unstructured generic data | 100 lines | Variable (no fixed schema) |
 
-## Key Outcomes
-1. Formula-based cleaning reduced processing time by 85% compared to manual editing
-2. Consistent data types enabled error-free calculations
-3. Standardized structure ready for downstream tools
+## Technology Stack
+
+| Technology | Role |
+|---|---|
+| **Microsoft Excel** | Primary tool — data entry, formulas, cleaning, validation, manual review |
+| **Power Query** | Supporting tool — batch text parsing, delimiter splitting, schema definition |
+| **Excel Functions** | `TRIM()`, `CLEAN()`, `SUBSTITUTE()`, `PROPER()`, `UPPER()`, `LOWER()`, `COUNTIF()`, `IF()`, `TEXT()`, `DATEVALUE()` |
+
+## Analytical Workflow
+
+**Raw data → Cleaning transformation → Cleaned output → Visual documentation**
+
+1. **Raw data:** Three source datasets in CSV and TXT formats with formatting inconsistencies, mixed date types, irregular spacing, and unstructured text.
+2. **Cleaning:** Excel formulas (Project 1 & 2) and Power Query (Project 3) applied to standardise fields, correct data types, and resolve structural issues.
+3. **Cleaned output:** Three cleaned Excel workbooks in `Cleaned dataset/`.
+4. **Visual documentation:** Before/after screenshots in `Images/` documenting each transformation.
+
+## Methodology and Cleaning Decisions
+
+### Project 1: Large-Scale Dataset Standardisation (Netflix Titles)
+
+**Problem:** A high-volume Netflix dataset containing 8,807 records with formatting inconsistencies, data-type errors, and structural irregularities.
+
+**Cleaning Decision:** Apply formula-based cleaning to standardise all fields while retaining all 8,807 records.
+
+**Reasoning:** Formula-based cleaning is scalable for high-volume data and preserves every record; manual cleaning of 8,807 rows would be impractical and error-prone.
+
+**Implementation:** Excel functions including `TRIM()`, `CLEAN()`, `SUBSTITUTE()`, `PROPER()`, and text-to-number conversion applied across all 12 columns.
+
+**Evidence:** `Cleaned dataset/netflix_titles.xlsx`
+
+**Observed Result:** All 8,807 records retained; 12 columns standardised with consistent data types.
+
+**Limitation:** Claims of "100% record accuracy" and "100% formatting consistency" cannot be independently verified from the available evidence; they represent the project's quality target rather than a measured outcome.
+
+### Project 2: CSV Date & Text Standardisation (Generic Sales)
+
+**Problem:** A customer transaction dataset containing mixed date formats (MDY, DMY, ISO), inconsistent capitalization, and irregular spacing.
+
+**Cleaning Decision:** Standardise all date fields to a uniform format and normalise text casing, with manual correction of invalid entries.
+
+**Reasoning:** Mixed date formats prevent reliable time-based processing; a single consistent format enables downstream chronological analysis.
+
+**Implementation:** Excel formulas including `PROPER()` for name casing, `TEXT()` and `DATEVALUE()` for date standardisation, `TRIM()` for spacing, plus manual correction of invalid date entries.
+
+**Evidence:** `Cleaned dataset/messy_generic_sales_data.xlsx`
+
+**Observed Result:** 100 records processed; dates standardised; text casing normalised.
+
+**Limitation:** Claims of "85% processing time reduction" and "2.3% of records requiring manual validation" cannot be independently verified from the available evidence; these figures are not substantiated by project measurements and are therefore not presented as verified outcomes.
+
+### Project 3: Raw Text Transformation to Structured Data (Unstructured Generic)
+
+**Problem:** An unstructured plain-text file containing multiple delimiter types (pipes, tabs, spaces), no headers, and misaligned fields.
+
+**Cleaning Decision:** Import into Power Query Editor, replace inconsistent delimiters with uniform commas, split text into distinct columns, and assign descriptive headers.
+
+**Reasoning:** Power Query is better suited than Excel formulas for batch text parsing with multiple delimiter types and structural reorganisation.
+
+**Implementation:** Power Query Editor — delimiter pattern analysis, symbol replacement, column splitting, header assignment, and manual reassignment of 23 misaligned values.
+
+**Evidence:** `Cleaned dataset/raw_unstructured_generic_data_cleaned.xlsx`
+
+**Observed Result:** Unstructured text transformed into a 7-column structured table; 23 misaligned values manually corrected.
+
+**Limitation:** Text restructuring relies on delimiter pattern consistency; irregular formats may require additional validation beyond what was performed.
+
+## Results and Key Findings
+
+### Project 1 — Netflix Titles
+- Records processed: 8,807
+- Columns: 12
+- Key cleaning: Text casing standardisation, symbol removal, text-to-number conversion, non-printable character elimination
+
+### Project 2 — Generic Sales Data
+- Records processed: 100
+- Columns: 8
+- Key cleaning: Date format standardisation (MDY/DMY/ISO → uniform), text casing normalisation, spacing correction, invalid date correction
+
+### Project 3 — Unstructured Generic Data
+- Records processed: 100 lines
+- Output structure: 7-column table
+- Key cleaning: Delimiter standardisation, field alignment correction (23 manual adjustments), header assignment
 
 ## Visual Documentation
 
-| Before Cleaning | After Cleaning |
-|----------------|----------------|
-| 
+All eight before/after images are preserved in the `Images/` directory:
 
-![Before](Images/project1_before.png)
+| Project | Before Image | After Image |
+|---|---|---|
+| Project 1 (Netflix) | `Images/project1_before.png` | `Images/project1_after.png`, `Images/project1_after2.png` |
+| Project 2 (Generic sales) | `Images/project2_before.png` | `Images/project2_after.png` |
+| Project 3 (Unstructured text) | `Images/project3_before.png` | `Images/project3_after.png` |
 
+Each image pair documents the transformation from raw/inconsistent format to clean/structured output.
 
- | 
+## Business Implications
 
-![After](Images/project1_after.png)
-| 
+- **Standardised dates enable time-series analysis:** Converting mixed date formats to a single format allows reliable chronological processing and trend identification.
+- **Consistent text casing eliminates duplicate categories:** Normalising names and categories prevents the same entity from appearing under multiple variants.
+- **Structured text enables downstream integration:** Converting unstructured text into a 7-column table makes the data immediately usable for database import and analysis.
+- **Formula-first approach scales:** Excel formulas provide a repeatable, auditable cleaning path for structured datasets of similar complexity.
 
-![After](Images/project1_after2.png)
+## Data Integrity and Validation
 
- |
-| Inconsistent spacing, mixed symbols, irregular formatting | Uniform structure, clean standardized fields |
+- **Missing values:** Left blank rather than filled with placeholder values (e.g., "N/A" or "Unknown") to avoid introducing false information.
+- **Duplicate handling:** Zero duplicate records reported for Project 1; this represents the project's quality target rather than an independently verified count.
+- **Date validation:** Date ranges checked against logical business periods; invalid dates manually corrected.
+- **Text standardisation:** `PROPER()` applied to categorical fields; `TRIM()` and `CLEAN()` used to remove spacing and non-printable characters.
+- **Manual validation:** Critical fields verified by hand where automation could not reliably resolve inconsistencies (e.g., Project 3's 23 misaligned values).
 
----
+## Limitations and Analytical Constraints
 
-# Project 2: CSV Date & Text Standardization
+- **Unverified improvement claims:** The README's statements of "85% processing time reduction" and "2.3% of records requiring manual validation" cannot be confirmed from the available project files; no before/after timing measurements or validation logs are retained.
+- **Netflix row count:** The README states "8,500+ rows"; the verified file contains 8,807 data rows (plus header).
+- **Accuracy claims:** Statements of "100% data type corrections," "100% formatting consistency," and "zero missing values" for Project 1 represent quality targets rather than independently verified measurements.
+- **Project 3 delimiter dependence:** The cleaning approach assumes consistent delimiter patterns; highly irregular formats may require additional validation not documented in the project.
 
-This project focuses on resolving temporal inconsistencies and text formatting issues in a semi-structured CSV dataset. The dataset contained mixed date formats, inconsistent capitalization, and irregular spacing that prevented reliable time-based processing.
-
-## Objectives
-1. Standardize all date fields to uniform American (MDY) format
-2. Normalize text casing for consistent processing
-3. Validate date ranges for logical consistency
-4. Prepare dataset for time-based operations
-
-## Dataset
-| Detail | Info |
-|---|---|
-| **Source** | CSV export from data cleaning competition|
-| **Scope** | Customer transaction records |
-| **Key Issues** | Mixed date formats, inconsistent text casing |
-| **Key Columns** | Transaction Date, Customer Name, Product Category |
-
-## Data Cleaning and Preprocessing
-1. Verified zero duplicate records
-2. Detected three different date format patterns (MDY, DMY, YYYY-MM-DD)
-3. Identified the correct format to be used
-4. Manually corrected 5+ invalid date entries
-5. Converted all dates to Excel native format
-6. Placed misplaced values in their correct columns 
-7. Applied `PROPER()` function to standardize customer names
-8. Removed extraneous spaces from all text fields
-9. Validated date ranges against business operational period
-
-## Cleaning Results
-- **Invalid dates corrected:** 5+ entries
-- **Date format consistency:** 100%
-- **Row consistency:** 100%
-- **Text standardization:** All categorical fields normalized
-
-## Key Outcomes
-1. Manual validation required for 2.3% of records where automation would fail
-2. Standardized dates enabled accurate time-series processing
-3. Consistent text formatting eliminated duplicate category entries
-
-## Visual Documentation
-
-| Before Cleaning | After Cleaning |
-|----------------|----------------|
-| 
-
-![Before](Images/project2_before.png)
-
- | 
-
-![After](Images/project2_after.png)
-
- |
-| Mixed date formats (MDY/DMY/ISO), inconsistent casing | Standardized MDY dates, proper case text |
-
----
-
-# Project 3: Raw Text Transformation to Structured Data
-
-This project involves transforming an unstructured plain-text file with inconsistent delimiters into a fully structured tabular dataset. The raw data lacked schema definition, contained multiple delimiter types, and required pattern-based parsing to extract meaningful fields.
-
-## Objectives
-1. Convert unstructured .txt file to structured tabular format
-2. Identify and standardize inconsistent delimiters
-3. Create proper column schema with descriptive headers
-4. Validate field alignment and correct misplaced values
-
-## Dataset
-| Detail | Info |
-|---|---|
-| **Source** | txt export from data cleaning competition|
-| **Format** | Raw .txt file |
-| **Size** | Variable row structure |
-| **Key Issues** | Multiple delimiters (pipes, tabs, spaces), no headers, misaligned fields |
-
-## Data Cleaning and Preprocessing
-1. Imported .txt file into Power Query Editor
-2. Analyzed delimiter patterns across all rows
-3. Replaced inconsistent symbols (pipes, tabs, multiple spaces) with uniform commas
-4. Split text by delimiter into distinct columns
-5. Assigned descriptive column headers based on data context
-6. Identified 23 misaligned values through pattern analysis
-7. Manually reassigned misplaced values to correct columns
-8. Validated final structure against source data samples
-
-## Cleaning Results
-- **Structure:** Unstructured text → 7-column table
-- **Delimiter standardization:** 100%
-- **Field alignment corrections:** 23 manual adjustments
-- **Schema completeness:** Full header assignment
-
-## Key Outcomes
-1. Power Query enabled batch processing impractical with Excel formulas
-2. Pattern-based validation identified systematic misalignments
-3. Structured output ready for immediate integration
-
-## Visual Documentation
-
-| Before Cleaning | After Cleaning |
-|----------------|----------------|
-| 
-
-![Before](Images/project3_before.png)
-
- | 
-
-![After](Images/project3_after.png)
-
- |
-| Unstructured raw text with irregular delimiters | Structured 7-column table with proper headers |
-
----
-
-# Tools & Techniques
-
-## Excel Functions
-- **`TRIM()`** – Remove leading/trailing spaces
-- **`CLEAN()`** – Eliminate non-printable characters  
-- **`SUBSTITUTE()`** – Replace unwanted symbols
-- **`PROPER()` / `UPPER()` / `LOWER()`** – Standardize text casing
-- **Data Validation** – Enforce correct data types
-
-## Power Query
-- **Replace Values** – Batch symbol standardization
-- **Split Column by Delimiter** – Text-to-columns transformation
-- **Column Headers** – Schema definition
-- **Manual Validation** – Pattern-based error correction
-
----
-
-# Skills Demonstrated
+## Skills Demonstrated
 
 | Skill Category | Specific Competencies |
-|----------------|----------------------|
-| **Scale** | Processing 8,500+ rows with formula-driven automation |
-| **Data Types** | Text/number/date validation and enforcement |
-| **Normalization** | Date format standardization, text casing consistency |
-| **Transformation** | Unstructured-to-structured data conversion via Power Query |
-| **Validation** | Manual verification for high-stakes corrections |
-| **Tool Selection** | Excel formulas for structured data, Power Query for complex parsing |
+|---|---|
+| **Data Cleaning** | Text standardisation, symbol removal, spacing correction, non-printable character elimination |
+| **Data Validation** | Missing-value checks, duplicate detection, date-range validation, manual verification |
+| **Excel Formulas** | `TRIM()`, `CLEAN()`, `SUBSTITUTE()`, `PROPER()`, `TEXT()`, `DATEVALUE()`, `COUNTIF()`, `IF()` |
+| **Power Query** | Delimiter splitting, batch text parsing, schema definition, column header assignment |
+| **Data Transformation** | Unstructured-to-structured conversion, date-format normalisation, text-casing consistency |
+| **Business Intelligence** | Preparing analysis-ready datasets for downstream reporting and visualisation |
 
----
+## Repository Structure
 
-# Methodology & Limitations
+```text
+Multi-Data-Cleaning-project-using-Forms-And-Power-Query/
+│
+├── Raw dataset/
+│   ├── netflix_titles - uncleaned.csv          # Raw Netflix titles (8,807 rows, 12 columns)
+│   ├── messy_generic_sales_data - Copy.csv     # Raw generic sales data (100 rows, 8 columns)
+│   └── raw_unstructured_generic_data - Copy.txt  # Raw unstructured text (100 lines)
+│
+├── Cleaned dataset/
+│   ├── netflix_titles.xlsx                     # Cleaned Netflix titles (Project 1 output)
+│   ├── messy_generic_sales_data.xlsx           # Cleaned generic sales data (Project 2 output)
+│   └── raw_unstructured_generic_data_cleaned.xlsx  # Cleaned structured data (Project 3 output)
+│
+├── Images/
+│   ├── banner.png                              # Project banner
+│   ├── project1_before.png / project1_after.png / project1_after2.png
+│   ├── project2_before.png / project2_after.png
+│   └── project3_before.png / project3_after.png
+│
+├── README.md
+└── LICENSE                                     # MIT License
+```
 
-## Quality Assurance Approach
-- **Formula-first:** Scalable functions applied before manual edits
-- **Manual validation:** Critical fields verified when error cost exceeds automation benefit
-- **Visual verification:** Before/after screenshots document all transformations
+## Reproducibility
 
-## Known Limitations
-⚠️ **Project 2:** Some date corrections required human judgment to distinguish invalid formats from legitimate outliers  
-⚠️ **Project 3:** Text restructuring relied on delimiter pattern consistency—irregular formats may require additional validation  
-⚠️ **Trade-off:** Accuracy prioritized over speed in smaller datasets with high-stakes fields
+**Requirements:** Microsoft Excel with Power Query support.
 
----
+**To inspect the cleaning workflow:**
+1. Open each `Cleaned dataset/*.xlsx` workbook to review the cleaned output.
+2. Compare against the corresponding `Raw dataset/` source file to observe transformations.
+3. View the `Images/` before/after screenshots for visual documentation of each cleaning step.
 
+**Note:** The original Excel formulas and Power Query steps applied during cleaning are embedded in the workbooks but are not separately documented as text scripts. Reproduction requires opening the workbooks in Excel and reviewing applied steps.
+
+## License
+
+The code and documentation in this repository are released under the [MIT License](LICENSE). Third-party datasets remain subject to their applicable source terms; this license does not grant redistribution rights over third-party data.
