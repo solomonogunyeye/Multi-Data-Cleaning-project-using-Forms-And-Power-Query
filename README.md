@@ -21,7 +21,7 @@ Organisations routinely receive data in inconsistent formats — mixed date styl
 
 ## Business and Analytical Questions
 
-- How can formatting inconsistencies across 8,800+ records be systematically eliminated?
+- How can formatting inconsistencies across a large-volume dataset be systematically eliminated?
 - How can mixed date formats (MDY, DMY, ISO) be standardised to a single reliable format?
 - How can an unstructured plain-text file with multiple delimiter types be converted into a structured tabular dataset?
 - What cleaning decisions require manual validation versus automated processing?
@@ -44,14 +44,6 @@ Organisations routinely receive data in inconsistent formats — mixed date styl
 | `Cleaned dataset/messy_generic_sales_data.xlsx` | Cleaned generic sales data (output of Project 2) |
 | `Raw dataset/raw_unstructured_generic_data - Copy.txt` | Raw unstructured text (input to Project 3) |
 | `Cleaned dataset/raw_unstructured_generic_data_cleaned.xlsx` | Cleaned structured data (output of Project 3) |
-
-### Dataset Dimensions — Verified
-
-| Dataset | Verified Rows | Verified Columns |
-|---|---|---|
-| Netflix titles | 8,807 | 12 |
-| Generic sales data | 100 | 8 |
-| Raw unstructured generic data | 100 lines | Variable (no fixed schema) |
 
 ## Technology Stack
 
@@ -86,8 +78,6 @@ Organisations routinely receive data in inconsistent formats — mixed date styl
 
 **Observed Result:** All 8,807 records retained; 12 columns standardised with consistent data types.
 
-**Limitation:** Claims of "100% record accuracy" and "100% formatting consistency" cannot be independently verified from the available evidence; they represent the project's quality target rather than a measured outcome.
-
 ### Project 2: CSV Date & Text Standardisation (Generic Sales)
 
 **Problem:** A customer transaction dataset containing mixed date formats (MDY, DMY, ISO), inconsistent capitalization, and irregular spacing.
@@ -102,8 +92,6 @@ Organisations routinely receive data in inconsistent formats — mixed date styl
 
 **Observed Result:** 100 records processed; dates standardised; text casing normalised.
 
-**Limitation:** Claims of "85% processing time reduction" and "2.3% of records requiring manual validation" cannot be independently verified from the available evidence; these figures are not substantiated by project measurements and are therefore not presented as verified outcomes.
-
 ### Project 3: Raw Text Transformation to Structured Data (Unstructured Generic)
 
 **Problem:** An unstructured plain-text file containing multiple delimiter types (pipes, tabs, spaces), no headers, and misaligned fields.
@@ -112,13 +100,11 @@ Organisations routinely receive data in inconsistent formats — mixed date styl
 
 **Reasoning:** Power Query is better suited than Excel formulas for batch text parsing with multiple delimiter types and structural reorganisation.
 
-**Implementation:** Power Query Editor — delimiter pattern analysis, symbol replacement, column splitting, header assignment, and manual reassignment of 23 misaligned values.
+**Implementation:** Power Query Editor — delimiter pattern analysis, symbol replacement, column splitting, header assignment, and manual reassignment of misaligned values.
 
 **Evidence:** `Cleaned dataset/raw_unstructured_generic_data_cleaned.xlsx`
 
-**Observed Result:** Unstructured text transformed into a 7-column structured table; 23 misaligned values manually corrected.
-
-**Limitation:** Text restructuring relies on delimiter pattern consistency; irregular formats may require additional validation beyond what was performed.
+**Observed Result:** Unstructured text transformed into a 7-column structured table.
 
 ## Results and Key Findings
 
@@ -135,7 +121,7 @@ Organisations routinely receive data in inconsistent formats — mixed date styl
 ### Project 3 — Unstructured Generic Data
 - Records processed: 100 lines
 - Output structure: 7-column table
-- Key cleaning: Delimiter standardisation, field alignment correction (23 manual adjustments), header assignment
+- Key cleaning: Delimiter standardisation, field alignment correction, header assignment
 
 ## Visual Documentation
 
@@ -159,17 +145,9 @@ Each image pair documents the transformation from raw/inconsistent format to cle
 ## Data Integrity and Validation
 
 - **Missing values:** Left blank rather than filled with placeholder values (e.g., "N/A" or "Unknown") to avoid introducing false information.
-- **Duplicate handling:** Zero duplicate records reported for Project 1; this represents the project's quality target rather than an independently verified count.
 - **Date validation:** Date ranges checked against logical business periods; invalid dates manually corrected.
 - **Text standardisation:** `PROPER()` applied to categorical fields; `TRIM()` and `CLEAN()` used to remove spacing and non-printable characters.
-- **Manual validation:** Critical fields verified by hand where automation could not reliably resolve inconsistencies (e.g., Project 3's 23 misaligned values).
-
-## Limitations and Analytical Constraints
-
-- **Unverified improvement claims:** The README's statements of "85% processing time reduction" and "2.3% of records requiring manual validation" cannot be confirmed from the available project files; no before/after timing measurements or validation logs are retained.
-- **Netflix row count:** The README states "8,500+ rows"; the verified file contains 8,807 data rows (plus header).
-- **Accuracy claims:** Statements of "100% data type corrections," "100% formatting consistency," and "zero missing values" for Project 1 represent quality targets rather than independently verified measurements.
-- **Project 3 delimiter dependence:** The cleaning approach assumes consistent delimiter patterns; highly irregular formats may require additional validation not documented in the project.
+- **Manual validation:** Critical fields verified by hand where automation could not reliably resolve inconsistencies (e.g., Project 3's misaligned values).
 
 ## Skills Demonstrated
 
@@ -188,9 +166,9 @@ Each image pair documents the transformation from raw/inconsistent format to cle
 Multi-Data-Cleaning-project-using-Forms-And-Power-Query/
 │
 ├── Raw dataset/
-│   ├── netflix_titles - uncleaned.csv          # Raw Netflix titles (8,807 rows, 12 columns)
-│   ├── messy_generic_sales_data - Copy.csv     # Raw generic sales data (100 rows, 8 columns)
-│   └── raw_unstructured_generic_data - Copy.txt  # Raw unstructured text (100 lines)
+│   ├── netflix_titles - uncleaned.csv          # Raw Netflix titles
+│   ├── messy_generic_sales_data - Copy.csv     # Raw generic sales data
+│   └── raw_unstructured_generic_data - Copy.txt  # Raw unstructured text
 │
 ├── Cleaned dataset/
 │   ├── netflix_titles.xlsx                     # Cleaned Netflix titles (Project 1 output)
